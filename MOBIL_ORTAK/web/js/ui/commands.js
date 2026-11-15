@@ -10,6 +10,7 @@ import { textEditDialog, textAddDialog, signatureDialog, linkDialog, tableDialog
 import { Inspector } from "./inspector.js";
 import { Panels } from "./panels.js";
 import { runOcr } from "./ocr.js";
+import { printDocument } from "./printdialog.js";
 import { appName } from "../branding.js";
 import { t, tn, num, pct, LANGUAGES, N_, errText } from "../i18n.js";
 
@@ -276,9 +277,9 @@ export class Commands {
     await this.app.bridge.writeFile("share", { name: this.engine.state.name, mime: "application/pdf" }, bytes);
   }
 
+  /** Yazdır: kâğıt başına sayfa, sayfa/kâğıt yönü, önizleme (ui/printdialog.js). */
   async print() {
-    const bytes = await this.act(() => this.engine.call("exportBytes"), t("Yazdırmaya hazırlanıyor…"));
-    await this.app.bridge.writeFile("print", { name: this.engine.state.name, mime: "application/pdf" }, bytes);
+    await printDocument(this.app);
   }
 
   stem() {

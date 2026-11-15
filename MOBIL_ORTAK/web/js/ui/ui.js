@@ -173,7 +173,10 @@ export function formBody(fields) {
   const values = () => Object.fromEntries(Object.entries(getters).map(([k, g]) => [k, g()]));
   const refresh = () => {
     const v = values();
-    for (const r of rows) if (r.def.show) r.el.hidden = !r.def.show(v);
+    for (const r of rows) {
+      if (r.def.show) r.el.hidden = !r.def.show(v);
+      if (r.def.update) r.def.update(v);
+    }
   };
   const body = h("div", {});
   for (const f of fields) {
@@ -288,10 +291,11 @@ function buildField(f, getters, refresh) {
       for (const [val, lab] of opts) {
         const r = h("input", { type: "radio", name: id, value: val });
         r.checked = val === mode;
-        r.onchange = () => { mode = val; rng.disabled = mode !== "range"; };
+        r.onchange = () => { mode = val; rng.disabled = mode !== "range"; refresh(); };
         box.append(h("label", { class: "checkline" }, r, lab));
       }
       rng.disabled = mode !== "range";
+      rng.oninput = refresh;
       box.append(rng);
       getters[f.key] = () => (mode === "all" ? [...Array(total).keys()] : mode === "current" ? [current] : parsePages(rng.value, total));
       return wrap(box);

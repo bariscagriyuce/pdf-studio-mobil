@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 // Sürüm numarasının tek kaynağı: MOBIL_ORTAK/package.json
@@ -25,13 +24,15 @@ val keystoreProps = Properties().apply {
 fun signingValue(key: String, env: String): String? = keystoreProps.getProperty(key) ?: System.getenv(env)
 
 android {
+    // Kotlin paket adı (namespace) eski kalır; mağazadaki kimlik applicationId'dir
     namespace = "com.pdfstudio.mobile"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.pdfstudio.mobile"
+        applicationId = "com.yuce.pdfeditor"
         minSdk = 26
-        targetSdk = 35
+        // Google Play: Ağustos 2026'dan beri yeni uygulamalar API 36 hedeflemeli
+        targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersion
     }
@@ -52,7 +53,7 @@ android {
         release {
             isMinifyEnabled = false
             // Anahtar verilmediyse hata ayıklama anahtarıyla imzalanır: telefona
-            // doğrudan kurulabilir, ama Play Store'a yüklenemez.
+            // doğrudan kurulabilir, ama Play Store'a yüklenemez (bkz. ANDROID/README.md).
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
@@ -61,22 +62,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
 
     androidResources {
         // .wasm ve .gz dosyaları APK'da sıkıştırılmadan dursun (hızlı açılış)
         noCompress += listOf("wasm", "gz", "ttf")
     }
+}
 
-    applicationVariants.all {
-        val variant = this
-        outputs.all {
-            (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
-                "YUCE-PDF-Editor-${variant.versionName}-${variant.buildType.name}.apk"
-        }
-    }
+// Çıktı adları: YUCE-PDF-Editor-1.2.3-release.apk / .aab
+base {
+    archivesName.set("YUCE-PDF-Editor-$appVersion")
 }
 
 dependencies {

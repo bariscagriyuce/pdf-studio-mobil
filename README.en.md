@@ -30,6 +30,13 @@ Internet permission.
 > system *App language* setting; on iOS, the app's system language is chosen
 > under *Settings → YUCE PDF → Language*.
 
+> **Pages per sheet (1.4.3):** The same printing as desktop 1.4.x: any rows ×
+> columns of pages on one sheet (1×1 … 20×20), page order, page orientation
+> (automatic / 90° right / 90° left / 180°), paper orientation, gap and border; a
+> live layout sketch and a preview before printing. The store version's package ID
+> is `com.yuce.pdfeditor`; if you installed the earlier APK (`com.pdfstudio.mobile`),
+> the new version installs as a separate app.
+
 ---
 
 ## Installation
@@ -108,6 +115,22 @@ cd MOBIL_ORTAK && npm install && npm test
 Android: `cd ANDROID && bash gradlew assembleRelease` (JDK 17+, Android SDK 35).
 iOS: open `IOS/PDFStudio.xcodeproj` in Xcode.
 
+### Store files (App Store + Google Play)
+
+On a Mac, one command produces signed store files in `dist-mobile/magaza/`:
+
+```bash
+bash magaza_derle.sh
+```
+
+- `YUCE-PDF-Editor-<version>.ipa` → App Store Connect (Transporter or Xcode Organizer)
+- `YUCE-PDF-Editor-<version>.aab` → Google Play Console
+- `YUCE-PDF-Editor-<version>.apk` → direct install with the same signature
+
+iOS is signed with the Apple Distribution certificate in Xcode; for Android an
+upload key must be created once (see [`ANDROID/README.md`](ANDROID/README.md) →
+*Play Store imzası*). The engine tests run first; if one fails, nothing is produced.
+
 ### Automated builds and releases
 
 - **Manual build:** *Actions* → *Mobil derleme* → *Run workflow*. Outputs are
@@ -117,7 +140,7 @@ iOS: open `IOS/PDFStudio.xcodeproj` in Xcode.
   APK and IPA are uploaded permanently to the *Releases* page with SHA256
   checksums.
 
-Every build first passes the shared engine's 66-step test suite and the
+Every build first passes the shared engine's 68-step test suite and the
 translation check (missing translations, placeholder mismatches).
 
 ### Translations

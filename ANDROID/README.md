@@ -15,7 +15,8 @@ Uygulama **İnternet izni istemez**; tüm işlemler cihazda yapılır.
 
 ## Derleme
 
-Gerekenler: JDK 17+, Android SDK (platform 35), Node.js 20+.
+Gerekenler: JDK 17+ (Android Studio'nunki yeterli), Android SDK (platform 36), Node.js 20+.
+Android Gradle eklentisi 9.x, Gradle 9.5; uygulama API 36'yı hedefler (Google Play şartı).
 
 ```bash
 cd ../MOBIL_ORTAK && npm install
@@ -25,25 +26,36 @@ cd ../MOBIL_ORTAK && npm install
 bash gradlew assembleRelease
 ```
 
-Çıktı: `app/build/outputs/apk/release/YUCE-PDF-Editor-<sürüm>-release.apk`.
+Çıktı: `app/build/outputs/apk/release/YUCE-PDF-Editor-<sürüm>-release.apk`
+(Play Store paketi için `bash gradlew bundleRelease` → `app/build/outputs/bundle/release/…aab`).
 Derleme ortak arayüzü `app/src/main/assets/www` içine kendiliğinden kopyalar
 (`node` yolda değilse `NODE=/yol/node` verin). Android Studio ile de açılabilir.
 
 > NTFS/FAT disklerde çalıştırma biti tutulmadığı için `./gradlew` yerine
 > `bash gradlew` kullanın.
 
-### İmza
+### Play Store imzası
 
-`keystore.properties` dosyası (ya da aynı adlı ortam değişkenleri) yoksa yayın
-APK'sı Android hata ayıklama anahtarıyla imzalanır: telefona doğrudan kurulur,
-ama Play Store'a yüklenemez. Kendi anahtarınız için:
+Mağaza kimliği **`com.yuce.pdfeditor`**. `keystore.properties` dosyası (ya da
+aynı adlı ortam değişkenleri) yoksa yayın paketi Android hata ayıklama
+anahtarıyla imzalanır: telefona doğrudan kurulur, ama Play Store'a yüklenemez.
 
-```properties
-# ANDROID/keystore.properties (depoya eklenmez)
-storeFile=/tam/yol/anahtar.jks
-storePassword=...
-keyAlias=...
-keyPassword=...
+Yükleme anahtarını (upload key) bir kez oluşturun — parolayı komut sorar:
+
+```bash
+"/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/keytool" -genkeypair -v -keystore yuce-pdfeditor-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Sonra `keystore.properties.example` dosyasını `keystore.properties` adıyla
+kopyalayıp iki parolayı yazın. `.jks` ve `keystore.properties` depoya girmez;
+**ikisini de güvenli bir yere yedekleyin.** Play Console'da "Play Uygulama
+İmzalama" açık olduğundan bu anahtar kaybolursa Google'dan sıfırlama
+istenebilir, ama uğraştırır.
+
+Mağaza dosyaları için deponun kökünde:
+
+```bash
+bash magaza_derle.sh android
 ```
 
 GitHub Actions'ta aynı değerler `ANDROID_KEYSTORE_BASE64`,

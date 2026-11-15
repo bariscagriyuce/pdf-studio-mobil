@@ -28,6 +28,21 @@ sekmesinde kendi ekibinizi (Apple kimliği) seçin ve çalıştırın. "Ortak ar
 kopyala" derleme adımı `MOBIL_ORTAK/web` içeriğini `PDFStudio/www` klasörüne
 kendiliğinden kopyalar.
 
+## App Store dosyası (yerelde)
+
+Mağaza kimliği **`com.yuce.pdfeditor`**, ekip `MPRDU9BAS3`. Deponun kökünde:
+
+```bash
+bash magaza_derle.sh ios
+```
+
+Arşiv imzasız alınır; dışa aktarma adımı (`ExportOptions-AppStore.plist`) uygulamayı
+**Apple Distribution** sertifikası ve App Store profiliyle imzalar. Profil
+Xcode'da oturum açık hesapla kendiliğinden oluşturulur; geliştirme profili ya da
+kayıtlı cihaz gerekmez. Çıktı `dist-mobile/magaza/YUCE-PDF-Editor-<sürüm>.ipa`;
+Transporter uygulamasıyla ya da Xcode → Organizer'dan App Store Connect'e yüklenir.
+`PrivacyInfo.xcprivacy` uygulamanın veri toplamadığını ve izleme yapmadığını bildirir.
+
 ## Mac olmadan
 
 Deponun GitHub Actions iş akışı (`.github/workflows/build.yml`, **iOS** işi) projeyi

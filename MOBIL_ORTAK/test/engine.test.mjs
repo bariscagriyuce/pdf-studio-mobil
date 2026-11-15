@@ -371,6 +371,58 @@ await check("alanı PDF olarak kaydet (gerçek boyut, döndürülmüş sayfa)", 
   expect(pix.some((v) => v < 128), "döndürülmüş sayfada alan boş çıktı");
   api.rotatePages([1], -90);
 });
+await check("kâğıt başına sayfa: hesaplar (masaüstü nup.py ile aynı)", async () => {
+  const NU = await import("../web/js/engine/nup.js");
+  expect(JSON.stringify(NU.cellPosition(1, 2, 3, "lrtb")) === "[0,1]", "lrtb");
+  expect(JSON.stringify(NU.cellPosition(1, 2, 3, "rltb")) === "[0,1]" && JSON.stringify(NU.cellPosition(0, 2, 3, "rltb")) === "[0,2]", "rltb");
+  expect(JSON.stringify(NU.cellPosition(1, 2, 3, "tblr")) === "[1,0]", "tblr");
+  expect(JSON.stringify(NU.cellPosition(2, 2, 3, "tbrl")) === "[0,1]", "tbrl");
+  const g = NU.cellRects(100, 50, 2, 2, 10);
+  expect(g[1][1][0] === 55 && g[1][1][2] === 45 && g[1][1][3] === 20, JSON.stringify(g));
+  // dikey A4 sayfa geniş hücrede kendiliğinden 90° döner
+  expect(NU.fitInCell(595, 842, [0, 0, 842, 595], "auto")[4] === 90, "otomatik döndürme");
+  expect(NU.fitInCell(595, 842, [0, 0, 842, 595], "0")[4] === 0, "döndürme yok");
+  expect(NU.sheets([0, 1, 2, 3, 4], 2).length === 3, "kâğıt sayısı");
+  const n = NU.normalize({ rows: 99, cols: 0, order: "x", rotation: 45, paper: "?" });
+  expect(n.rows === 20 && n.cols === 1 && n.order === "lrtb" && n.rotation === "auto" && n.paper === "auto", JSON.stringify(n));
+  // 1×2: iki dikey sayfa yan yana → yatay kâğıt; 2×1 → dikey kâğıt
+  expect(JSON.stringify(NU.orientPaper([595, 842], NU.normalize({ rows: 1, cols: 2, rotation: "0" }), 595, 842)) === "[842,595]", "1×2 kâğıt yönü");
+  expect(JSON.stringify(NU.orientPaper([595, 842], NU.normalize({ rows: 2, cols: 1 }), 595, 842)) === "[595,842]", "2×1 (döndürülmüş) kâğıt yönü");
+  expect(JSON.stringify(NU.orientPaper([595, 842], NU.normalize({ rows: 2, cols: 2 }), 595, 842)) === "[595,842]", "2×2 kâğıt yönü");
+});
+await check("kâğıt başına sayfa: baskı PDF'i (2×2, çerçeve, döndürülmüş sayfa)", async () => {
+  // her sayfaya ayırt edici bir işaret yaz (sınama sonunda geri alınır)
+  const heads = ["NUPALFA", "NUPBETA", "NUPGAMA"];
+  for (let p = 0; p < 3; p++) await api.insertTextBox(p, [60, 20, 300, 50], heads[p], { family: "Helvetica", size: 14 });
+  api.rotatePages([1], 90);
+  const r = api.nupPdf([0, 1, 2], { rows: 2, cols: 2, border: true, gapMm: 4, paperSize: [595, 842] });
+  const d = new mupdf.PDFDocument(r.bytes);
+  expect(r.sheets === 1 && d.countPages() === 1, "kâğıt sayısı " + d.countPages());
+  const pg = d.loadPage(0);
+  const t = pg.toStructuredText().asText();
+  for (const s of heads) expect(t.includes(s), s + " basılmadı (metin seçilebilir olmalı)");
+  // 1. sayfa sol üstte, 2. sağ üstte, 3. sol altta
+  const where = (s) => {
+    const q = pg.search(s)[0][0];
+    return [Math.min(q[0], q[2], q[4], q[6]), Math.min(q[1], q[3], q[5], q[7])];
+  };
+  const [a, b, c] = heads.map(where);
+  expect(a[0] < 297 && a[1] < 421, "sayfa 1 yeri " + a);
+  expect(b[0] > 297 && b[1] < 421, "sayfa 2 yeri " + b);
+  expect(c[0] < 297 && c[1] > 421, "sayfa 3 yeri " + c);
+  dump("nup_2x2.pdf", r.bytes);
+  api.rotatePages([1], -90);
+  const r2 = api.nupPdf([0, 1, 2], { rows: 1, cols: 2, paperSize: [595, 842] });
+  expect(r2.sheets === 2 && r2.paper[0] > r2.paper[1], "1×2: 2 yatay kâğıt bekleniyordu " + JSON.stringify(r2.paper));
+  const r3 = api.nupPdf([0], { rows: 1, cols: 1, paper: "landscape", rotation: "90", paperSize: [595, 842] });
+  expect(r3.paper[0] > r3.paper[1], "yatay kâğıt");
+  const p3 = new mupdf.PDFDocument(r3.bytes).loadPage(0);
+  const q = p3.search(heads[0])[0][0];
+  // 90° sağa döndürülen sayfada metin yukarıdan aşağı akar
+  expect(Math.abs(q[1] - q[3]) > Math.abs(q[0] - q[2]), "metin döndürülmedi " + q);
+  for (let k = 0; k < 5; k++) api.undo(); // 3 işaret + 2 döndürme
+  expect(!text(0).includes("NUPALFA"), "işaretler geri alınamadı");
+});
 await check("sıkıştır", () => {
   const img = api.renderImage(0, { dpi: 200 }).bytes;
   api.placeImage(1, [60, 400, 540, 800], img);
