@@ -89,7 +89,7 @@ export function textEditDialog(app, block) {
   schedule();
 
   const body = h("div", {},
-    field("Metin", text),
+    field(t("Metin"), text),
     h("div", { class: "preview-box" }, canvas), note,
     h("div", { class: "row2" }, field(t("Yazı tipi"), fam), field(t("Punto"), size)),
     field(t("Renk"), color.el),
@@ -115,7 +115,7 @@ export function textAddDialog(app, defaults) {
   const italic = h("input", { type: "checkbox" });
   italic.checked = st.italic;
   const body = h("div", {},
-    field("Metin", text),
+    field(t("Metin"), text),
     h("div", { class: "row2" }, field(t("Yazı tipi"), fam), field(t("Punto"), size)),
     field(t("Renk"), color.el), field(t("Hizalama"), align.el),
     h("div", { style: { display: "flex", gap: "16px" } }, h("label", { class: "checkline" }, bold, t("Kalın")), h("label", { class: "checkline" }, italic, t("İtalik"))),
@@ -197,7 +197,7 @@ export async function signatureDialog(app) {
       if (!strokes.length) {
         c.fillStyle = "#99a";
         c.font = "14px system-ui";
-        c.fillText("Buraya parmağınızla ya da kalemle imzalayın", 14, 26);
+        c.fillText(t("Buraya parmağınızla ya da kalemle imzalayın"), 14, 26);
       }
     } else if (mode === "type") {
       const w = pad.width / dpr, hh = pad.height / dpr;
@@ -234,7 +234,7 @@ export async function signatureDialog(app) {
 
   const drawPane = h("div", {}, pad, h("div", { class: "row2", style: { marginTop: "8px" } },
     field(t("Kalınlık"), widthR), h("div", { class: "field" }, h("label", {}, " "), h("button", { class: "btn", onclick: () => { strokes.length = 0; redraw(); } }, t("Temizle")))));
-  const typePane = h("div", { hidden: true }, field("Metin", typed), field(t("Yazı tipi"), font));
+  const typePane = h("div", { hidden: true }, field(t("Metin"), typed), field(t("Yazı tipi"), font));
   const importPane = h("div", { hidden: true }, importBtn, imgBox);
   const tabs = h("div", { class: "tabs" });
   const panes = { draw: drawPane, type: typePane, import: importPane };

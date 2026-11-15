@@ -707,7 +707,9 @@ export default {
   "Aralık:": "Range:",
   "Yok": "None",
   "Özel renk": "Custom color",
+  "Buraya parmağınızla ya da kalemle imzalayın": "Sign here with your finger or a pen",
   // Yazdır: kâğıt başına sayfa (1.4.x)
+  "Sayfalar arası boşluk:": "Gap between pages:",
   "Yazdırılacak sayfa yok": "There are no pages to print",
   "Soldan sağa, sonra aşağı": "Left to right, then down",
   "Sağdan sola, sonra aşağı": "Right to left, then down",
