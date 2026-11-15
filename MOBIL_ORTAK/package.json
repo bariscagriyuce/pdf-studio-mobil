@@ -1,6 +1,6 @@
 {
   "name": "pdf-studio-mobil-ortak",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "private": true,
   "description": "YUCE PDF Düzenleyici mobil sürümlerinin (Android + iOS) ortak motoru ve arayüzü",
   "type": "module",

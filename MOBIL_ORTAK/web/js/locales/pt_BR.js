@@ -707,7 +707,9 @@ export default {
   "Aralık:": "Intervalo:",
   "Yok": "Nenhuma",
   "Özel renk": "Cor personalizada",
+  "Buraya parmağınızla ya da kalemle imzalayın": "Assine aqui com o dedo ou uma caneta",
   // Yazdır: kâğıt başına sayfa (1.4.x)
+  "Sayfalar arası boşluk:": "Espaço entre as páginas:",
   "Yazdırılacak sayfa yok": "Não há páginas para imprimir",
   "Soldan sağa, sonra aşağı": "Da esquerda para a direita, depois para baixo",
   "Sağdan sola, sonra aşağı": "Da direita para a esquerda, depois para baixo",

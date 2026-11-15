@@ -156,7 +156,7 @@ async function askLayout(app, saved, initial) {
     { key: "rotation", type: "select", label: t("Sayfa yönü:"), value: saved.rotation, options: Object.entries(C.rotations).sort((a, b) => (a[0] === "auto" ? -1 : b[0] === "auto" ? 1 : 0)).map(([k, l]) => [k, t(l)]) },
     { key: "paper", type: "seg", label: t("Kâğıt yönü:"), value: saved.paper, options: PAPER_LABELS.map(([k, l]) => [k, t(l)]) },
     { key: "paperName", type: "select", label: t("Kâğıt"), value: paperNames.includes(saved.paperName) ? saved.paperName : paperNames[0], options: paperNames.map((k) => [k, t(k)]) },
-    { key: "gapMm", type: "range", label: t("Aralık:"), value: saved.gapMm, min: 0, max: 20, step: 0.5, format: (x) => `${x} mm` },
+    { key: "gapMm", type: "range", label: t("Sayfalar arası boşluk:"), value: saved.gapMm, min: 0, max: 20, step: 0.5, format: (x) => `${x} mm` },
     { key: "border", type: "check", label: t("Her sayfanın çevresine çerçeve çiz"), value: saved.border },
     { key: "pages", type: "pages", label: t("Sayfalar"), total: app.commands.total, current: app.commands.cur ?? 0, value: initial.pagesMode || "all", range: initial.range || "" },
   ];
