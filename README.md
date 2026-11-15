@@ -29,6 +29,13 @@ dokunmatik kullanıma uyarlanmış bir arayüzle sunar. Tamamen çevrimdışı
 > seçim sistemin *Uygulama dili* ayarına da işlenir; iOS'ta uygulamanın
 > sistem dili *Ayarlar → YUCE PDF → Dil* bölümünden seçilir.
 
+> **Kâğıt başına sayfa (1.4.3):** Masaüstü 1.4.x ile aynı yazdırma: bir kâğıda
+> serbest satır × sütun sayfa (1×1 … 20×20), sayfa sırası, sayfa yönü (otomatik /
+> 90° sağa / 90° sola / 180°), kâğıt yönü, aralık ve çerçeve; canlı yerleşim şeması
+> ve yazdırmadan önce önizleme. Mağaza sürümünün paket kimliği
+> `com.yuce.pdfeditor`'dır; önceki APK'yı (`com.pdfstudio.mobile`) kurduysanız yeni
+> sürüm ayrı bir uygulama olarak kurulur.
+
 ---
 
 ## Kurulum
@@ -74,6 +81,10 @@ Masaüstü sürümün tüm özellikleri:
   alanı birden çok sayfada basma (etiket, fiş, form kesiti); geniş alanlarda kâğıt
   kendiliğinden yatay. **PDF olarak kaydet** alanı gerçek boyutta, vektör
   kalitesinde çıkarır (metin seçilebilir, açıklamalar dahil).
+- **Kâğıt başına sayfa yazdırma** — bir kâğıda serbest satır × sütun sayfa, dört
+  sıralama, sayfa ve kâğıt yönü, aralık, çerçeve; yerleşim şeması (numaralar basım
+  sırasını, kalın kenar sayfanın üstünü gösterir) ve baskı önizlemesi. Sayfalar
+  vektör olarak yerleşir; metin seçilebilir kalır.
 - **OCR** — taranmış sayfalara aranabilir metin katmanı (cihazda, çevrimdışı).
 - **Görüntüleme** — sürekli / tek / çift / kapaklı çift sayfa düzeni, %8–%1200
   yakınlaştırma (iki parmakla), paneller (sayfalar, yer imleri, açıklamalar, arama,
@@ -103,8 +114,24 @@ Ayrıntılar: [`MOBIL_ORTAK/README.md`](MOBIL_ORTAK/README.md) ·
 cd MOBIL_ORTAK && npm install && npm test
 ```
 
-Android: `cd ANDROID && bash gradlew assembleRelease` (JDK 17+, Android SDK 35).
+Android: `cd ANDROID && bash gradlew assembleRelease` (JDK 17+, Android SDK 36).
 iOS: `IOS/PDFStudio.xcodeproj`'u Xcode'da açın.
+
+### Mağaza dosyaları (App Store + Google Play)
+
+Mac'te tek komut, imzalı mağaza dosyalarını `dist-mobile/magaza/` altına üretir:
+
+```bash
+bash magaza_derle.sh
+```
+
+- `YUCE-PDF-Editor-<sürüm>.ipa` → App Store Connect (Transporter ya da Xcode Organizer)
+- `YUCE-PDF-Editor-<sürüm>.aab` → Google Play Console
+- `YUCE-PDF-Editor-<sürüm>.apk` → aynı imzayla doğrudan kurulum
+
+iOS imzası Xcode'daki Apple Distribution sertifikasıyla yapılır; Android için bir
+kez yükleme anahtarı oluşturulmalıdır (bkz. [`ANDROID/README.md`](ANDROID/README.md) →
+*Play Store imzası*). Önce motor sınamaları çalışır; biri başarısızsa dosya üretilmez.
 
 ### Otomatik derleme ve sürüm yayımlama
 
@@ -114,7 +141,7 @@ iOS: `IOS/PDFStudio.xcodeproj`'u Xcode'da açın.
   etiketten okunur (`MOBIL_ORTAK/scripts/set_version.mjs`), APK ve IPA
   *Releases* sayfasına SHA256 toplamlarıyla kalıcı olarak yüklenir.
 
-Her derleme önce ortak motorun 66 adımlık sınamasından ve çeviri denetiminden
+Her derleme önce ortak motorun 68 adımlık sınamasından ve çeviri denetiminden
 (eksik çeviri, yer tutucu uyumsuzluğu) geçer.
 
 ## Lisans

@@ -31,6 +31,14 @@ de acesso à Internet.
 > é aplicada à configuração *Idioma do app* do sistema; no iOS, o idioma do
 > aplicativo no sistema é escolhido em *Ajustes → YUCE PDF → Idioma*.
 
+> **Páginas por folha (1.4.3):** A mesma impressão do desktop 1.4.x: qualquer
+> quantidade de linhas × colunas de páginas por folha (1×1 … 20×20), ordem das
+> páginas, orientação da página (automática / 90° à direita / 90° à esquerda / 180°),
+> orientação do papel, espaçamento e borda; esquema do layout ao vivo e
+> visualização antes de imprimir. O ID do pacote da versão das lojas é
+> `com.yuce.pdfeditor`; se você instalou o APK anterior (`com.pdfstudio.mobile`), a
+> nova versão é instalada como um aplicativo separado.
+
 ---
 
 ## Instalação
@@ -115,6 +123,22 @@ cd MOBIL_ORTAK && npm install && npm test
 Android: `cd ANDROID && bash gradlew assembleRelease` (JDK 17+, Android SDK 35).
 iOS: abra `IOS/PDFStudio.xcodeproj` no Xcode.
 
+### Arquivos para as lojas (App Store + Google Play)
+
+Em um Mac, um único comando gera os arquivos assinados em `dist-mobile/magaza/`:
+
+```bash
+bash magaza_derle.sh
+```
+
+- `YUCE-PDF-Editor-<versão>.ipa` → App Store Connect (Transporter ou Xcode Organizer)
+- `YUCE-PDF-Editor-<versão>.aab` → Google Play Console
+- `YUCE-PDF-Editor-<versão>.apk` → instalação direta com a mesma assinatura
+
+O iOS é assinado com o certificado Apple Distribution do Xcode; para o Android é
+preciso criar uma chave de upload uma vez (veja [`ANDROID/README.md`](ANDROID/README.md) →
+*Play Store imzası*). Os testes do motor rodam antes; se algum falhar, nada é gerado.
+
 ### Compilação automática e publicação de versões
 
 - **Compilação manual:** *Actions* → *Mobil derleme* → *Run workflow*. Os
@@ -123,7 +147,7 @@ iOS: abra `IOS/PDFStudio.xcodeproj` no Xcode.
   versão é lido da tag (`MOBIL_ORTAK/scripts/set_version.mjs`), e o APK e o IPA
   são enviados permanentemente para a página *Releases* com somas SHA256.
 
-Cada compilação passa primeiro pelos 66 testes do motor compartilhado e pela
+Cada compilação passa primeiro pelos 68 testes do motor compartilhado e pela
 verificação de traduções (traduções ausentes, marcadores incompatíveis).
 
 ### Traduções

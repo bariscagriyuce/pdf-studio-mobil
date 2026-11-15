@@ -31,6 +31,7 @@ const DEFAULTS = {
   signature: null, // PNG, base64
   searchCase: false,
   searchWhole: false,
+  nupPrint: null, // yazdırma: kâğıt başına sayfa ayarları (printdialog.js)
 };
 
 function load() {

@@ -37,7 +37,8 @@ MOBIL_ORTAK/
         │   ├── annots.js     açıklamalar      ├── forms.js     formlar
         │   ├── pageops.js    sayfa işlemleri  ├── images.js    görüntüler
         │   ├── security.js   şifreleme        ├── exporting.js dışa aktarma, sıkıştırma, OCR katmanı
-        │   └── areaprint.js  seçili alanı yazdırma / PDF olarak kaydetme
+        │   ├── areaprint.js  seçili alanı yazdırma / PDF olarak kaydetme
+        │   └── nup.js        kâğıt başına sayfa (N-up) baskı PDF'i; hesaplar nupcalc.js'te
         ├── worker.js       motor arka plan iş parçacığında çalışır
         ├── bridge.js       yerel köprü sözleşmesi (Android + iOS + tarayıcı yedeği)
         └── ui/             arayüz — masaüstündeki pdfstudio/ui karşılığı
@@ -63,10 +64,10 @@ npm test
 npm run serve
 ```
 
-`npm test` gerçek bir belge üzerinde 66 sınama çalıştırır: Türkçe metin
+`npm test` gerçek bir belge üzerinde 68 sınama çalıştırır: Türkçe metin
 düzenleme, geri al/yinele, arama (İ/ı katlaması dahil), bul-değiştir, tüm
 açıklama türleri, sayfa işlemleri, form doldurma, gerçek karartma, AES-256
-şifreleme, sıkıştırma, OCR katmanı, seçili alanı yazdırma ve dışa aktarma.
+şifreleme, sıkıştırma, OCR katmanı, seçili alanı yazdırma, kâğıt başına sayfa yazdırma ve dışa aktarma.
 Ardından çeviri denetimi koddaki tüm `t()` / `tn()` / `N_()` metinlerinin
 `web/js/locales/en.js` ve `pt_BR.js` içinde çevrildiğini ve `{yer tutucu}`
 adlarının tuttuğunu doğrular.
