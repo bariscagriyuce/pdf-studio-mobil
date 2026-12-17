@@ -146,10 +146,19 @@ Her derleme önce ortak motorun 68 adımlık sınamasından ve çeviri denetimin
 
 ## Lisans
 
-Kod serbestçe kullanılabilir. Bağımlılıkların lisansları geçerlidir:
-MuPDF / mupdf.js **AGPL-3.0** (uygulamayı kapalı kaynak ticari bir ürün olarak
-dağıtmak için Artifex'ten ticari lisans gerekir), tesseract.js **Apache-2.0**,
-Liberation yazı tipleri **OFL 1.1**, DejaVu yazı tipleri **Bitstream Vera** lisansı.
+YUCE PDF Düzenleyici mobil sürümleri **GNU AGPL-3.0-or-later** lisansıyla
+dağıtılır; tam metin [`LICENSE`](LICENSE) dosyasındadır. Uygulamayı (ücretsiz
+olsa bile) değiştirip dağıtan herkes, kaynak kodunu da aynı lisansla sunmak
+zorundadır. Uygulamadaki *Hakkında* ekranı lisansı ve bu deponun bağlantısını gösterir.
+
+Bağımlılıklar ve lisansları:
+
+- **MuPDF / mupdf.js** (Artifex) — AGPL-3.0. Uygulamanın tamamı bu yüzden AGPL'dir;
+  kaynağı kapalı bir sürüm dağıtmak için Artifex'ten ticari lisans gerekir.
+- **tesseract.js** ve dil verileri — Apache-2.0.
+- **Liberation** yazı tipleri — OFL 1.1; **DejaVu** yazı tipleri — Bitstream Vera lisansı
+  (lisans metinleri `MOBIL_ORTAK/web/fonts/` içinde).
+- **AndroidX** kütüphaneleri — Apache-2.0.
 
 > **Karartma geri alınamaz bir kayıttır:** uygulandıktan sonra belge kaydedilirse
 > içerik gerçekten silinmiştir. Önemli belgelerin yedeğini alın.

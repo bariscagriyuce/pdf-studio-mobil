@@ -373,6 +373,9 @@ export function shortcutsDialog() {
   return openSheet({ title: t("Klavye ve dokunma kısayolları"), body: table, wide: true, buttons: [{ label: t("Kapat"), primary: true, value: true }] });
 }
 
+/** Kaynak kodunun herkese açık adresi (AGPL-3.0 gereği uygulamada gösterilir). */
+const SOURCE_URL = "https://github.com/bariscagriyuce/pdf-studio-mobil";
+
 export async function aboutDialog(app) {
   const info = await app.bridge.appInfo();
   let versions = {};
@@ -389,7 +392,13 @@ export async function aboutDialog(app) {
       h("tr", {}, h("td", {}, t("Yazı tipleri")), h("td", {}, t("Liberation (OFL 1.1), DejaVu (Bitstream Vera lisansı)"))),
       h("tr", {}, h("td", {}, t("Motor çalışma kipi")), h("td", {}, app.engine.mode === "worker" ? t("Arka plan iş parçacığı") : t("Ana iş parçacığı"))),
     ),
-    h("p", { class: "hint" }, t("MuPDF AGPL-3.0 lisanslıdır; uygulamayı kapalı kaynak ticari bir ürün olarak dağıtmak için Artifex'ten ticari lisans gerekir.")),
+    h("div", { class: "section-title" }, t("Lisans")),
+    h("table", { class: "kv" },
+      h("tr", {}, h("td", {}, t("Lisans")), h("td", {}, "GNU AGPL-3.0-or-later")),
+      h("tr", {}, h("td", {}, t("Kaynak kodu")), h("td", {},
+        h("a", { href: SOURCE_URL, onclick: (e) => { e.preventDefault(); app.bridge.openUrl(SOURCE_URL); } }, SOURCE_URL.replace("https://", "")))),
+    ),
+    h("p", { class: "hint" }, t("Bu uygulama özgür yazılımdır ve GNU AGPL-3.0 lisansıyla, hiçbir garanti olmadan dağıtılır. Kaynak kodunu bu lisansın koşullarıyla kullanabilir, değiştirebilir ve paylaşabilirsiniz. PDF motoru MuPDF de AGPL-3.0 lisanslıdır (Artifex Software).")),
   );
   return openSheet({ title: t("Hakkında"), body, buttons: [{ label: t("Kapat"), primary: true, value: true }] });
 }
