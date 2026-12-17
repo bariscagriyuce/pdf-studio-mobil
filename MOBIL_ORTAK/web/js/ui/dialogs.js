@@ -384,7 +384,7 @@ export async function aboutDialog(app) {
   } catch { /* yok */ }
   const body = h("div", { style: { lineHeight: 1.55, fontSize: "14px" } },
     h("div", { class: "home-logo" }, h("img", { src: "img/icon.png", alt: "" }), h("div", {}, h("h1", {}, appName()), h("p", {}, t("Sürüm {version} · {platform}", { version: info.version || "?", platform: info.platform === "android" ? "Android" : info.platform === "ios" ? "iOS" : t("Tarayıcı") })))),
-    h("p", {}, t("Adobe Acrobat Pro benzeri PDF düzenleyici: gerçek metin düzenleme, açıklamalar, sayfa yönetimi, formlar, imza, gerçek karartma, şifreleme, OCR ve dışa aktarma. Tamamen çevrimdışı çalışır; hiçbir veri dışarı gönderilmez.")),
+    h("p", {}, t("Kapsamlı PDF düzenleyici: gerçek metin düzenleme, açıklamalar, sayfa yönetimi, formlar, imza, gerçek karartma, şifreleme, OCR ve dışa aktarma. Tamamen çevrimdışı çalışır; hiçbir veri dışarı gönderilmez.")),
     h("div", { class: "section-title" }, t("Bileşenler")),
     h("table", { class: "kv" },
       h("tr", {}, h("td", {}, t("PDF motoru")), h("td", {}, `MuPDF (mupdf.js ${versions.mupdf || ""}) — AGPL-3.0`)),

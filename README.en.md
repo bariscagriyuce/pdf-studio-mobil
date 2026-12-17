@@ -4,7 +4,7 @@
 
 *YUCE PDF Düzenleyici*
 
-An Adobe Acrobat Pro–style PDF editor for **Android** and **iOS / iPadOS**.
+A full-featured PDF editor for **Android** and **iOS / iPadOS**.
 It uses the **same PDF engine** (MuPDF) and offers the same features as the
 desktop version [YUCE PDF EDITOR](https://github.com/bariscagriyuce/pdf-studio)
 (Windows / Linux), with an interface adapted for touch. It works completely
