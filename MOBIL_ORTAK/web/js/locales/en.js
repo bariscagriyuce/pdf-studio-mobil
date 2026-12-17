@@ -583,7 +583,6 @@ export default {
   "Motor çalışma kipi": "Engine mode",
   "Arka plan iş parçacığı": "Background thread",
   "Ana iş parçacığı": "Main thread",
-  "MuPDF AGPL-3.0 lisanslıdır; uygulamayı kapalı kaynak ticari bir ürün olarak dağıtmak için Artifex'ten ticari lisans gerekir.": "MuPDF is licensed under AGPL-3.0; distributing the app as a closed-source commercial product requires a commercial license from Artifex.",
   "Sistem": "System",
   "Koyu": "Dark",
   "Açıklamalarda görünecek ad": "Name shown on annotations",
@@ -738,4 +737,7 @@ export default {
   "İlk {shown} kâğıt gösteriliyor (toplam {n}).": "Showing the first {shown} sheets ({n} in total).",
   "Baskı önizleme": "Print preview",
   "Geri": "Back",
+  "Lisans": "License",
+  "Kaynak kodu": "Source code",
+  "Bu uygulama özgür yazılımdır ve GNU AGPL-3.0 lisansıyla, hiçbir garanti olmadan dağıtılır. Kaynak kodunu bu lisansın koşullarıyla kullanabilir, değiştirebilir ve paylaşabilirsiniz. PDF motoru MuPDF de AGPL-3.0 lisanslıdır (Artifex Software).": "This app is free software, distributed under the GNU AGPL-3.0 without any warranty. You may use, modify and share its source code under the terms of that license. The MuPDF PDF engine is also licensed under the AGPL-3.0 (Artifex Software).",
 };

@@ -153,10 +153,19 @@ and `pt_BR.js`. After a change, `npm test` reports any missing translations;
 
 ## License
 
-The code is free to use. Dependency licenses apply: MuPDF / mupdf.js
-**AGPL-3.0** (distributing the app as a closed-source commercial product
-requires a commercial license from Artifex), tesseract.js **Apache-2.0**,
-Liberation fonts **OFL 1.1**, DejaVu fonts **Bitstream Vera** license.
+The YUCE PDF EDITOR mobile apps are distributed under the **GNU AGPL-3.0-or-later**;
+the full text is in [`LICENSE`](LICENSE). Anyone who modifies and distributes the
+app (even for free) must also provide its source code under the same license.
+The in-app *About* screen shows the license and a link to this repository.
+
+Dependencies and their licenses:
+
+- **MuPDF / mupdf.js** (Artifex) — AGPL-3.0. This is why the whole app is AGPL;
+  distributing a closed-source version requires a commercial license from Artifex.
+- **tesseract.js** and language data — Apache-2.0.
+- **Liberation** fonts — OFL 1.1; **DejaVu** fonts — Bitstream Vera license
+  (license texts in `MOBIL_ORTAK/web/fonts/`).
+- **AndroidX** libraries — Apache-2.0.
 
 > **Redaction is irreversible:** once applied and the document is saved, the
 > content is truly deleted. Back up important documents.

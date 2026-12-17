@@ -160,10 +160,19 @@ e `pt_BR.js`. Depois de uma alteração, `npm test` aponta traduções ausentes;
 
 ## Licença
 
-O código é de uso livre. Valem as licenças das dependências: MuPDF / mupdf.js
-**AGPL-3.0** (distribuir o aplicativo como produto comercial de código fechado
-exige uma licença comercial da Artifex), tesseract.js **Apache-2.0**, fontes
-Liberation **OFL 1.1**, fontes DejaVu licença **Bitstream Vera**.
+Os aplicativos móveis do YUCE PDF EDITOR são distribuídos sob a **GNU AGPL-3.0-or-later**;
+o texto completo está em [`LICENSE`](LICENSE). Quem modificar e distribuir o aplicativo
+(mesmo gratuitamente) deve disponibilizar também o código-fonte sob a mesma licença.
+A tela *Sobre* do aplicativo mostra a licença e o link deste repositório.
+
+Dependências e suas licenças:
+
+- **MuPDF / mupdf.js** (Artifex) — AGPL-3.0. Por isso o aplicativo inteiro é AGPL;
+  distribuir uma versão de código fechado exige licença comercial da Artifex.
+- **tesseract.js** e dados de idioma — Apache-2.0.
+- Fontes **Liberation** — OFL 1.1; fontes **DejaVu** — licença Bitstream Vera
+  (textos das licenças em `MOBIL_ORTAK/web/fonts/`).
+- Bibliotecas **AndroidX** — Apache-2.0.
 
 > **A tarja é irreversível:** depois de aplicada e com o documento salvo, o
 > conteúdo é realmente apagado. Faça backup de documentos importantes.
