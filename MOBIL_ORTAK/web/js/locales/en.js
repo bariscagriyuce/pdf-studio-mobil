@@ -575,7 +575,7 @@ export default {
   "Klavye ve dokunma kısayolları": "Keyboard and touch shortcuts",
   "Sürüm {version} · {platform}": "Version {version} · {platform}",
   "Tarayıcı": "Browser",
-  "Adobe Acrobat Pro benzeri PDF düzenleyici: gerçek metin düzenleme, açıklamalar, sayfa yönetimi, formlar, imza, gerçek karartma, şifreleme, OCR ve dışa aktarma. Tamamen çevrimdışı çalışır; hiçbir veri dışarı gönderilmez.": "Adobe Acrobat Pro–like PDF editor: real text editing, annotations, page management, forms, signatures, true redaction, encryption, OCR and export. Works completely offline; no data is ever sent out.",
+  "Kapsamlı PDF düzenleyici: gerçek metin düzenleme, açıklamalar, sayfa yönetimi, formlar, imza, gerçek karartma, şifreleme, OCR ve dışa aktarma. Tamamen çevrimdışı çalışır; hiçbir veri dışarı gönderilmez.": "Full-featured PDF editor: real text editing, annotations, page management, forms, signatures, true redaction, encryption, OCR and export. Works completely offline; no data is ever sent out.",
   "Bileşenler": "Components",
   "PDF motoru": "PDF engine",
   "Yazı tipleri": "Fonts",

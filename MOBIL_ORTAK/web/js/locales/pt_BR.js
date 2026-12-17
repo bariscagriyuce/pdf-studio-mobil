@@ -575,7 +575,7 @@ export default {
   "Klavye ve dokunma kısayolları": "Atalhos de teclado e de toque",
   "Sürüm {version} · {platform}": "Versão {version} · {platform}",
   "Tarayıcı": "Navegador",
-  "Adobe Acrobat Pro benzeri PDF düzenleyici: gerçek metin düzenleme, açıklamalar, sayfa yönetimi, formlar, imza, gerçek karartma, şifreleme, OCR ve dışa aktarma. Tamamen çevrimdışı çalışır; hiçbir veri dışarı gönderilmez.": "Editor de PDF semelhante ao Adobe Acrobat Pro: edição real de texto, anotações, gerenciamento de páginas, formulários, assinatura, tarja real, criptografia, OCR e exportação. Funciona totalmente offline; nenhum dado é enviado.",
+  "Kapsamlı PDF düzenleyici: gerçek metin düzenleme, açıklamalar, sayfa yönetimi, formlar, imza, gerçek karartma, şifreleme, OCR ve dışa aktarma. Tamamen çevrimdışı çalışır; hiçbir veri dışarı gönderilmez.": "Editor de PDF completo: edição real de texto, anotações, gerenciamento de páginas, formulários, assinatura, tarja real, criptografia, OCR e exportação. Funciona totalmente offline; nenhum dado é enviado.",
   "Bileşenler": "Componentes",
   "PDF motoru": "Mecanismo de PDF",
   "Yazı tipleri": "Fontes",

@@ -4,7 +4,7 @@
 
 *YUCE PDF EDITOR*
 
-**Android** ve **iOS / iPadOS** için Adobe Acrobat Pro benzeri PDF düzenleyici.
+**Android** ve **iOS / iPadOS** için kapsamlı bir PDF düzenleyici.
 Masaüstü sürüm [YUCE PDF Düzenleyici](https://github.com/bariscagriyuce/pdf-studio)
 (Windows / Linux) ile **aynı PDF motorunu** (MuPDF) ve aynı özellikleri
 dokunmatik kullanıma uyarlanmış bir arayüzle sunar. Tamamen çevrimdışı
